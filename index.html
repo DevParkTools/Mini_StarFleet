@@ -1317,7 +1317,7 @@ function gx(n,tc){const a=GI[n];if(!gxOk||!a)return null;const key=a[1]?n+tc:n;l
  if(n.startsWith('u_')||n.startsWith('a_'))cv0=gxLine(cv0);GC.set(key,cv0);return cv0}
 function gsp(n,w,h,tc){const s=gx(n,tc);if(s){s.lw=w+24;s.lh=h+48;s.oy=24}return s}
 function drawG(e,px,py,tc,mov){if(e.morph)return false;const k=e.k,n=k=='tank'&&e.sg==1?'tanks':k,s=gx('u_'+n,tc);if(!s)return false;
- const o=e.o,wk=WK[k]&&(o.ph=='mine'||!mov&&(o.t=='build'&&o.ph=='con'||o.t=='repair')),wt=wk&&(o.bld||o.tgt),q=(gt*3.2+e.id*.37)%1,at=!wk&&e.rc&&gt-e.rc<.28,A=wk||at?gx('a_'+n,tc):null,af=wk?q<.55?0:1:gt-e.rc<.11?0:1;
+ const o=e.o,wk=WK[k]&&(o.ph=='mine'||!mov&&(o.t=='build'&&o.ph=='con'||o.t=='repair')),wt=wk&&(o.bld||o.tgt),q=(gt*2+e.id*.37)%1,at=!wk&&e.rc&&gt-e.rc<.28,A=wk&&o.ph!='mine'||at?gx('a_'+n,tc):null,af=wk?q<.55?0:1:gt-e.rc<.11?0:1;
  const m=GMETA[n],cs=m[0]*2,box=m[0]*1.45,f=wt&&wt.x!==undefined?Math.atan2(wt.y-e.y,wt.x-e.x):e.f||0,d=(Math.round(f*16/6.2832)%16+16)%16,fly=S[k].fly;
  const row=m[1]<2?0:fly?((gt*7+e.id)&3)==1?1:((gt*7+e.id)&3)==3?2:0:mov?((e.wk||0)/5&3)==0?1:((e.wk||0)/5&3)==2?2:0:0;
  const ar=e.rc&&gt-e.rc<.14?Math.sin((gt-e.rc)/.14*Math.PI):0,rc=ar*(S[k].rng<=16?4:-2),dx=Math.cos(f)*rc,dy=Math.sin(f)*rc,oy=k=='overlord'?-4:0;
@@ -1325,7 +1325,7 @@ function drawG(e,px,py,tc,mov){if(e.morph)return false;const k=e.k,n=k=='tank'&&
  if(k=='marine'&&e.stim>0){c.strokeStyle='#f44';c.lineWidth=2;c.beginPath();c.ellipse(px,py+4,11,8,0,0,7);c.stroke()}
  if(!fly){const rr=(S[k].r||10)+2;c.strokeStyle=tc;c.lineWidth=1.8;c.beginPath();c.ellipse(px,py+5,rr,rr*.62,0,0,7);c.stroke()}
  if(k=='lurker'&&e.sg==1)c.globalAlpha=.55;
- c.drawImage(A||s,d*cs,(A?af:row)*cs,cs,cs,px+dx-box/2,py+dy+oy-box/2,box,box);if(wk&&A)workFx(e,px,py,f,q);
+ c.drawImage(A||s,d*cs,(A?af:row)*cs,cs,cs,px+dx-box/2,py+dy+oy-box/2,box,box);if(wk)workFx(e,px,py,f,q);
  if(k=='lurker'&&e.sg==1)c.globalAlpha=1;
  if((k=='tank'||k=='lurker')&&e.tr>0){c.strokeStyle='#fd4';c.lineWidth=2;c.beginPath();c.arc(px,py,15,0,7);c.stroke()}
  if((k=='scv'||k=='drone'||k=='probe')&&e.o.carry>0)carry(px,py,e.o.ct);else if((k=='scv'||k=='drone'||k=='probe')&&e.cg>0)carry(px,py,e.cgt);
