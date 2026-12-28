@@ -271,3 +271,12 @@ body[data-rc=protoss] #mid{background:repeating-linear-gradient(0deg,#ffffff07 0
 body[data-rc=protoss] #cmd,body[data-rc=protoss] #mmw{background:linear-gradient(#0a1a46,#030816)}
 body[data-rc=protoss] #cmd button{background:#071230;border-radius:5px}
 body[data-rc=protoss] #gtm{background:linear-gradient(#1a3a86,#07123a);border-color:#e8cd5a}
+#sNet .pb2{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center;overflow:auto}
+#sNet .nrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+#sNet select,#sNet input{font-size:16px;padding:8px;background:#0b1622;color:#cfe8ff;border:1px solid #3a6488;border-radius:6px}
+#nIn{width:8em;text-align:center;letter-spacing:4px;text-transform:uppercase;user-select:text;-webkit-user-select:text}
+#nCode{font-size:34px;letter-spacing:8px;color:#fd4;user-select:text;-webkit-user-select:text;min-height:1em}
+#nSt{color:#9fd8ff;min-height:1.4em}
+body.net #bRestart,body.net #bPause{display:none!important}
+#sNet .pb2>*{flex:none}
+@media (max-height:520px){#sNet .pb2{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;gap:6px 14px;align-content:start}#sNet .pb2>.nrow:first-child{display:none}#sNet #nRace,#sNet #nSt{grid-column:1/-1}#nCode{font-size:26px}}

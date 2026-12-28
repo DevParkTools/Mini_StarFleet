@@ -1,15 +1,15 @@
 cv.onmousedown=e=>{if(fromTouch())return;mX=PX(e)/ZM;mY=PY(e)/ZM;const x=mX+cam.x,y=mY+cam.y;
- if(e.button==2){if(mode){mode=0;return}const us2=sel.filter(u=>u.t==0&&S[u.k].sp&&S[u.k].dmg);if(e.ctrlKey&&us2.length){us2.forEach((u,i)=>{const p=fm(x,y,i,us2.length);order(u,{t:'amove',gx:p.x,gy:p.y},SH2(e))});mark(x,y,'#f84');uis('ack');return}rc(x,y,SH2(e));return}
+ if(e.button==2){if(mode){mode=0;return}const us2=sel.filter(u=>u.t==ME&&S[u.k].sp&&S[u.k].dmg);if(e.ctrlKey&&us2.length){amv(x,y,SH2(e),1);uis('ack');return}rc(x,y,SH2(e));return}
  if(e.button)return;if(modeClick(x,y,SH2(e)))return;drag={x:mX,y:mY}};
 onmousemove=e=>{if(fromTouch())return;mX=PX(e)/ZM;mY=PY(e)/ZM};
 onmouseup=e=>{if(fromTouch()||e.button||!drag)return;const d=drag;drag=null;selRect(d.x+cam.x,d.y+cam.y,mX+cam.x,mY+cam.y,e.shiftKey,e.ctrlKey||e.metaKey)};
 function zoomBy(f,cx,cy){const wx=cx/ZM+cam.x,wy=cy/ZM+cam.y;zUser=1;ZM=Math.max(.5,Math.min(1.6,ZM*f));onRes();cam.x=wx-cx/ZM;cam.y=wy-cy/ZM;clamp()}
 cv.onwheel=e=>{e.preventDefault();zoomBy(e.deltaY<0?1.1:.9,PX(e),PY(e))};
-function tapAt(cx,cy){const rp=$('rp');rp.style.left=cx+'px';rp.style.top=cy+'px';rp.style.borderColor=sel.some(e=>e.t==0&&S[e.k].sp)?'#4f8':'#fff';rp.classList.remove('go');void rp.offsetWidth;rp.classList.add('go');const x=cx/ZM+cam.x,y=cy/ZM+cam.y;
+function tapAt(cx,cy){const rp=$('rp');rp.style.left=cx+'px';rp.style.top=cy+'px';rp.style.borderColor=sel.some(e=>e.t==ME&&S[e.k].sp)?'#4f8':'#fff';rp.classList.remove('go');void rp.offsetWidth;rp.classList.add('go');const x=cx/ZM+cam.x,y=cy/ZM+cam.y;
  if(mode=='place'||mode=='land'){ghost={x,y};return}
  if(modeClick(x,y,tShift))return;
- const p=pick(x,y),own=sel.filter(e=>e.t==0);
- if(p&&p.t==0&&!(p.k=='bunk'&&p.done&&sel.some(e=>e.k=='marine'||e.k=='medic'||e.k=='scv')))selRect(x,y,x,y,false);else if(own.length)rc(x,y,tShift);else selRect(x,y,x,y,false)}
+ const p=pick(x,y),own=sel.filter(e=>e.t==ME);
+ if(p&&p.t==ME&&!(p.k=='bunk'&&p.done&&sel.some(e=>e.k=='marine'||e.k=='medic'||e.k=='scv')))selRect(x,y,x,y,false);else if(own.length)rc(x,y,tShift);else selRect(x,y,x,y,false)}
 const tps=new Map();let tG=null;
 cv.onpointerdown=e=>{if(e.pointerType!='touch')return;e.preventDefault();const was=TCH;TCH=1;lastTouchT=Date.now();mX=mY=-1;if(document.body){document.body.classList.add('touch');dockTools()}if(!was)onRes();
  if(cv.setPointerCapture)try{cv.setPointerCapture(e.pointerId)}catch(_){}
@@ -31,9 +31,9 @@ cv.onpointerup=tEnd;cv.onpointercancel=tEnd;
 let mmDrag=0,mmLP=0,mmT=null;const mmPos=e=>{const r=M.getBoundingClientRect(),l=ROT?innerHeight-r.bottom:r.left,t=ROT?r.left:r.top,rw=ROT?r.height:r.width,rh=ROT?r.width:r.height;return[(PX(e)-l)/rw*W*T,(PY(e)-t)/rh*H*T]};
 const mmGo=(x,y)=>{cam.x=x-CW/2;cam.y=y-(CH-HHc)/2;clamp()};
 function mmCmd(x,y,sh){let en=null,bd=32;for(const e of E){if(!isE(e)||e.hp<=0)continue;const v=vis[(e.y/T|0)*W+(e.x/T|0)];if(S[e.k].sp?v<2:v<1)continue;const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;en=e}}
- const us=sel.filter(u=>u.t==0&&S[u.k].sp);
- if(!us.length&&!sel.some(e=>e.t==0&&(e.lift||S[e.k].pr))){mmGo(x,y);return}
- if(en&&us.some(u=>S[u.k].dmg)){if(S[en.k].sp)rc(en.x,en.y,sh);else{us.forEach((u,i)=>{const p=fm(en.x,en.y,i,us.length);order(u,{t:'amove',gx:p.x,gy:p.y},sh)});mark(en.x,en.y,'#f84');note('미니맵: 적 건물로 공격 이동')}return}
+ const us=sel.filter(u=>u.t==ME&&S[u.k].sp);
+ if(!us.length&&!sel.some(e=>e.t==ME&&(e.lift||S[e.k].pr))){mmGo(x,y);return}
+ if(en&&us.some(u=>S[u.k].dmg)){if(S[en.k].sp)rc(en.x,en.y,sh);else{amv(en.x,en.y,sh);note('미니맵: 적 건물로 공격 이동')}return}
  rc(x,y,sh);note('미니맵 명령')}
 M.onpointerdown=e=>{e.preventDefault();const[x,y]=mmPos(e);
  if(e.button==2){if(mode){mode=0;return}mmCmd(x,y,SH2(e));return}
@@ -48,17 +48,17 @@ M.onpointerup=M.onpointercancel=()=>{clearTimeout(mmLP);mmDrag=0;mmT=null};
 onkeydown=e=>{const kc=/^Key([A-Z])$/.exec(e.code||''),k=kc?kc[1].toLowerCase():e.key.toLowerCase();if(!started||e.target.tagName=='INPUT')return;keys[k]=1;const dg=/^Digit([0-9])$/.exec(e.code||'');
  if(dg){e.preventDefault();const n=+dg[1];if(e.ctrlKey||e.metaKey||e.altKey)grpSave(n);else if(e.shiftKey)grpAdd(n);else grpRecall(n)}
  else if(e.altKey&&k=='c'){e.preventDefault();const c1=sel.find(v=>v.hp>0);if(c1){cam.x=c1.x-CW/2;cam.y=c1.y-(CH-HHc)/2;clamp()}}
- else if(k=='f2'){e.preventDefault();const a=E.filter(v=>v.t==0&&v.hp>0&&S[v.k].sp&&!WK[v.k]&&!v.inb&&!v.morph&&v.k!='larva'&&v.k!='egg');if(a.length){sel=a;lmSig='';note('전군 선택 ('+a.length+')')}else flash('선택할 군대가 없습니다')}
+ else if(k=='f2'){e.preventDefault();const a=E.filter(v=>v.t==ME&&v.hp>0&&S[v.k].sp&&!WK[v.k]&&!v.inb&&!v.morph&&v.k!='larva'&&v.k!='egg');if(a.length){sel=a;lmSig='';note('전군 선택 ('+a.length+')')}else flash('선택할 군대가 없습니다')}
  else if(/^f[3-4]$/.test(k)){e.preventDefault();const n=+k[1];if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey){camLoc[n]={x:cam.x,y:cam.y};note('위치 '+n+' 저장')}else if(camLoc[n]){cam.x=camLoc[n].x;cam.y=camLoc[n].y;clamp()}}
  else if(k=='f10'){e.preventDefault();paused=!paused}
  
  else if(k==' '){e.preventDefault();if(alertP[0]||alertP[1]){cam.x=alertP[0]-CW/2;cam.y=alertP[1]-(CH-HHc)/2;clamp()}}
- else if(k=='escape'){lmSig='';if(!mode&&!bm){const b=sel[0];if(sel.some(e=>e.t==0&&S[e.k].w&&!e.done&&e.k!='geo'))act('x');else if(sel.length==1&&b.t==0&&b.q&&b.q.length)cancelQ(b,b.q.length-1)}mode=0;bm=0}
+ else if(k=='escape'){lmSig='';if(!mode&&!bm){const b=sel[0];if(sel.some(e=>e.t==ME&&S[e.k].w&&!e.done&&e.k!='geo'))act('x');else if(sel.length==1&&b.t==ME&&b.q&&b.q.length)cancelQ(b,b.q.length-1)}mode=0;bm=0}
  else if(k.length==1&&/[a-z]/.test(k)&&!e.ctrlKey&&!e.metaKey)act(k,e.shiftKey);
  if(k.startsWith('arrow'))e.preventDefault()};
 onkeyup=e=>{const kc=/^Key([A-Z])$/.exec(e.code||'');keys[kc?kc[1].toLowerCase():e.key.toLowerCase()]=0};onblur=()=>{keys={};drag=null};document.documentElement.onmouseleave=()=>{mX=mY=-1};
 $('cmd').onpointerdown=e=>{const b=e.target.closest('button');if(b){e.preventDefault();act(b.dataset.c,e.shiftKey)}};
-$('info').onpointerdown=e=>{const q=e.target.closest('[data-q]');if(q){const b=sel[0];if(b&&b.t==0&&b.q)cancelQ(b,+q.dataset.q);return}
+$('info').onpointerdown=e=>{const q=e.target.closest('[data-q]');if(q){const b=sel[0];if(b&&b.t==ME&&b.q)cancelQ(b,+q.dataset.q);return}
  const c=e.target.closest('[data-id]');if(c){const u=E.find(v=>v.id==+c.dataset.id);if(u)sel=[u]}};
 $('iw').onpointerdown=e=>{e.preventDefault();idleW()};
 $('bPause').onpointerdown=e=>{e.preventDefault();paused=!paused};

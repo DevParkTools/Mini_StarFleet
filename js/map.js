@@ -29,15 +29,15 @@ function gen(seed){if(MAPD[mapId])return decMap(MAPD[mapId]);
   for(let x=-3;x<=3;x++)for(let y=-3;y<=3;y++)if(Math.hypot(x,y)<=r){const a=cx+x,b=cy+y;if(a>0&&b>0&&a<W-1&&b<H-1){terr[b*W+a]=1;terr[(H-1-b)*W+W-1-a]=1}}}
  const p=astar(12,84,83,11),l=p[p.length-1];return l&&Math.abs(l.x/T-83.5)<1.5&&Math.abs(l.y/T-11.5)<1.5;
 }
-function init(){$('sh2').style.display='none';bgStart(race[0]);decals.length=0;scT=0;GC.forEach(v=>v.width=0);GC.clear();
- E=[];sts=[];fxr=[];dsw=[];dweb=[];nukes=[];scans=[];nid=1;ST=[];R=[];up=[];wv=[];for(let t=0;t<NP;t++){ST.push({mk:0,lost:0,kl:0,bk:0,bl:0,mn:0,gs:0});R.push({m:50,g:0});up.push({});wv.push(DT[t].w0)}sel=[];mode=0;gt=0;over=0;aiT=4;$('msg').style.display='none';$('msg').style.background='';$('msg').style.padding='';{const tv={};FZ=[];VZ=[];for(let t=0;t<NP;t++){if(!tv[tm[t]]){tv[tm[t]]=new Uint8Array(W*H);FZ.push(tv[tm[t]])}VZ[t]=tv[tm[t]]}vis=VZ[0];cra=new Uint8Array(W*H)}bm=0;grp=[];alertT=0;fxs=[];proj=[];fx2=[];memB=[];paused=0;
+function init(){$('sh2').style.display='none';bgStart(race[ME]);decals.length=0;scT=0;GC.forEach(v=>v.width=0);GC.clear();
+ E=[];sts=[];fxr=[];dsw=[];dweb=[];nukes=[];scans=[];nid=1;ST=[];R=[];up=[];wv=[];for(let t=0;t<NP;t++){ST.push({mk:0,lost:0,kl:0,bk:0,bl:0,mn:0,gs:0});R.push({m:50,g:0});up.push({});wv.push(DT[t].w0)}sel=[];mode=0;gt=0;over=0;aiT=4;fogT=0;creepT=0;$('msg').style.display='none';$('msg').style.background='';$('msg').style.padding='';{const tv={};FZ=[];VZ=[];for(let t=0;t<NP;t++){if(!tv[tm[t]]){tv[tm[t]]=new Uint8Array(W*H);FZ.push(tv[tm[t]])}VZ[t]=tv[tm[t]]}vis=VZ[ME];cra=new Uint8Array(W*H)}bm=0;grp=[];alertT=0;fxs=[];proj=[];fx2=[];memB=[];paused=0;
  for(let sd=1;!gen(sd);sd++);
  TM=THEMES[MTH[mapId]||'grass'];MK=null;chunks.length=0;chunkN=0;
  {const R0=MRES[mapId];R0.min.forEach(([x,y])=>{mk('min',-1,(x+.5)*T,(y+.5)*T,{amt:1500,tx:x,ty:y});occ[y*W+x]=1});R0.geo.forEach(([gx,gy])=>{mkB('geo',-1,gx,gy,1).amt=5000})}
- {const ms=MSTART[mapId],pool=ms.map((_,i)=>i);for(let i=CM?0:pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}PA=[];pool.slice(0,NP).forEach((si,t)=>{PA[t]=MPS[mapId][si];const [,tx,ty]=ms[si];const K=RC[race[t]],hall=mkB(K.hall,t,tx,ty,1);hall.rl={res:nearest(E.filter(e=>e.k=='min'),hall.x,hall.y)};
+ {const ms=MSTART[mapId],pool=ms.map((_,i)=>i);for(let i=CM?0:pool.length-1;i>0;i--){const j=srnd()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}PA=[];pool.slice(0,NP).forEach((si,t)=>{PA[t]=MPS[mapId][si];const [,tx,ty]=ms[si];const K=RC[race[t]],hall=mkB(K.hall,t,tx,ty,1);hall.rl={res:nearest(E.filter(e=>e.k=='min'),hall.x,hall.y)};
   for(let i=0;i<4;i++){const u=mk(K.w,t,hall.x-30+i*20,hall.y+62);gather(u,hall.rl.res)}
   if(race[t]=='zerg'){mk('overlord',t,hall.x,hall.y-70);hall.cr=7}
-  if(!t){cam.x=hall.x-CW/2;cam.y=hall.y-(CH-HHc)/2}})}
+  if(t==ME){cam.x=hall.x-CW/2;cam.y=hall.y-(CH-HHc)/2}})}
  cr=[];crd=[];for(let t=0;t<NP;t++){cr.push(new Uint8Array(W*H));crd.push(new Float32Array(W*H))}clamp();updCreep();marks=[];ghost=null;tbox=null;
  mmB=document.createElement('canvas');mmB.width=W;mmB.height=H;const m=mmB.getContext('2d');
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;m.fillStyle=terr[i]==2?TM.m[3]:terr[i]==3?TM.m[5]:terr[i]?TM.m[4]:hg[i]==1?TM.m[1]:hg[i]==2?TM.m[2]:TM.m[0];m.fillRect(x,y,1,1)}

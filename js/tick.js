@@ -16,6 +16,6 @@ function tick(dt){
  sel=sel.filter(e=>e.hp>0);if((fogT-=dt)<=0){fogT=.05;fog()}if((creepT-=dt)<=0){creepT=.4;updCreep()}
  if((aiT-=dt)<=0){aiT=DT[1].tick;for(let t=0;t<NP;t++)if(AIP[t])ai(t)}
   if(CM&&!over)cpTick(dt);
- const lv=new Uint8Array(NP);for(const e of E)if(e.t>=0&&S[e.k].w&&e.hp>0)lv[e.t]=1;const b0=lv[0],b1=lv.some((v,t)=>v&&ne(0,t));
- if(!CM&&(!b0||!b1)){over=1;jingle(!b1);const m=$('msg');m.innerHTML=(b1?'패배...':'승리!')+'<div style="font-size:22px;color:#9fd8ff;margin:6px 0">'+(NP==2?'난이도: '+DF.n+' · '+RN[race[0]]+' vs '+RN[race[1]]:NP+'인 '+(tm.some((x,i)=>tm.indexOf(x)!=i)?'팀전':'개인전'))+' · '+MAPN[mapId]+'</div>'+statHtml()+'<button class="op" data-a="re">↻ 다시 하기</button> <button class="op" data-a="mn">☰ 메뉴로</button>';m.style.display='block'}
+ const lv=new Uint8Array(NP);for(const e of E)if(e.t>=0&&S[e.k].w&&e.hp>0)lv[e.t]=1;const b0=lv[ME],b1=lv.some((v,t)=>v&&ne(ME,t));
+ if(!CM&&(!b0||!b1)){over=1;jingle(!b1);const m=$('msg');m.innerHTML=(b1?'패배...':'승리!')+'<div style="font-size:22px;color:#9fd8ff;margin:6px 0">'+(NP==2?(NET?'대전':'난이도: '+DF.n)+' · '+RN[race[ME]]+' vs '+RN[race[1-ME]]:NP+'인 '+(tm.some((x,i)=>tm.indexOf(x)!=i)?'팀전':'개인전'))+' · '+MAPN[mapId]+'</div>'+statHtml()+''+(NET?'':'<button class="op" data-a="re">↻ 다시 하기</button> ')+'<button class="op" data-a="mn">☰ 메뉴로</button>';m.style.display='block'}
 }

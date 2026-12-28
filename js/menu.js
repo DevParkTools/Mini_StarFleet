@@ -54,10 +54,10 @@ function startGame(){if(ldBusy)return;
  if(new Set(tms).size<2){rlog('<b>[시스템]</b> <u>적 팀이 없습니다. 팀을 나눠 주세요.</u>');return}
  CM=null;launch(act,tms,tmM)}
 function launch(act,tms,tmM){ldBusy=1;try{aud()}catch(e){}
- const pk2=v=>v=='random'?RACES[Math.random()*3|0]:v;NP=act.length;tm=tms;AIP=act.map((a,i)=>i?1:0);race=act.map(a=>pk2(a.r));DT=act.map((a,i)=>i?DFS[a.d]:DFS[2]);DF=DT[1];TC.splice(0,TC.length,...act.map(a=>COL[a.c]));document.body.dataset.rc=race[0];mapId=CM?CM.d.map:cfg.m;if(!CM)svCfg();
+ const pk2=v=>v=='random'?RACES[Math.random()*3|0]:v;NP=act.length;tm=tms;AIP=act.map((a,i)=>i&&!NET?1:0);race=act.map(a=>pk2(a.r));DT=act.map((a,i)=>i?DFS[a.d]:DFS[2]);DF=DT[1];TC.splice(0,TC.length,...act.map(a=>COL[a.c]));document.body.dataset.rc=race[ME];mapId=CM?CM.d.map:cfg.m;if(!CM&&!NET)svCfg();
  started=0;const sm=MAPS.find(m=>m.id==mapId)||{nm:MAPN[mapId],gn:'캠페인',pl:'1인',sz:'96×96'},L=$('load');L.style.display='flex';$('ldMap').style.display=CM?'none':'';if(!CM)mapPrev(mapId,$('ldMap'),3,1);
  $('ldN').textContent=CM?CM.d.n:sm.nm;$('ldS').textContent=sm.gn+' · '+(NP>2?NP+'인 '+(tmM?'팀전':'개인전'):sm.pl)+' · '+sm.sz;
- const card=t=>`<div class="lpc" style="border-color:${TC[t]}"><img src="${portrait(RWK[race[t]])}"><div><b>${t?'컴퓨터'+(NP>2?' '+t:''):'플레이어'}</b><small>${RLN[race[t]]}${t?' · '+DFN[act[t].d]:''}${tmM?' · 팀 '+TNM[tms[t]]:''}</small></div></div>`;
+ const card=t=>`<div class="lpc" style="border-color:${TC[t]}"><img src="${portrait(RWK[race[t]])}"><div><b>${NET?(t==ME?'나':'상대'):t?'컴퓨터'+(NP>2?' '+t:''):'플레이어'}</b><small>${RLN[race[t]]}${t&&!NET?' · '+DFN[act[t].d]:''}${tmM?' · 팀 '+TNM[tms[t]]:''}</small></div></div>`;
  $('ldV').className='ldv'+(NP>2?' multi':'');$('ldV').innerHTML=NP>2?act.map((a,t)=>card(t)).join(''):card(0)+'<span class="lvs">VS</span>'+card(1);
  $('ldT').textContent='TIP · '+TIPS[Math.random()*TIPS.length|0];$('ldBar').style.width='0';$('ldP').textContent='0%';$('ldL').textContent='';
  const t0=performance.now(),q=[];let done=0,disp=0,tgt=0,lb='',ended=0;

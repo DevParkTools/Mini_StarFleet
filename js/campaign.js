@@ -155,7 +155,7 @@ function cpTick(dt){const st=CM.st,d=CM.d;if(!st||st.fin)return;st.t+=dt;st.acc+
 $('objp').onpointerdown=e=>{e.preventDefault();$('objp').classList.toggle('cl')};
 function cpUi(){const on=!!(CM&&CM.st&&started);const o=$('objp');if(o.style.display!==(on?'block':'none'))o.style.display=on?'block':'none';if(!on){const dl=$('cdlg');if(dl.style.display!=='none')dl.style.display='none'}}
 function cpStart(c,i){if(ldBusy)return;CM={c,i,d:CAMP[c].ms[i],st:null};cpMn=0;launch([{r:c,d:2,tt:0,c:0},{r:CM.d.en,d:CM.d.d,tt:1,c:1}],[0,1],false)}
-function restartGame(){init();if(CM)cpSetup()}
+function restartGame(){if(NET)return;init();if(CM)cpSetup()}
 function cpMenu(r){cpR=r;const tb=$('cpTabs');tb.innerHTML=['terran','zerg','protoss'].map(k=>'<button class="ht'+(k==r?' on':'')+'" data-r="'+k+'">'+CAMP[k].n+'</button>').join('');
  const c=CAMP[r],pg=CPG[r];$('cpTitle').textContent=c.n+' 캠페인 · '+c.t;
  $('cpList').innerHTML=c.ms.map((m,i)=>'<button class="cpr'+(i>pg?' lock':'')+(i<pg?' clr':'')+'" data-i="'+i+'"'+(i>pg?' disabled':'')+'><span>'+(i+1)+'</span><b>'+m.n+'</b><small>'+(i<pg?'완료':i>pg?'잠김':'진행 가능')+'</small></button>').join('')}
@@ -164,7 +164,7 @@ function cpInit(){$('bCamp').onclick=()=>{cpMenu(cpR);showScr('sCamp')};
  $('cpTabs').onclick=e=>{const b=e.target.closest('button');if(b)cpMenu(b.dataset.r)};
  $('cpList').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)cpBrief(cpR,+b.dataset.i)}}
 
-function goMenu(){$('sh2').style.display='none';$('msg').style.display='none';bgStart('menu');$('menu').style.display='flex';started=0;ldBusy=0;showScr('sMain')}
-$('msg').onclick=e=>{const b=e.target.closest&&e.target.closest('button'),a=b&&b.dataset.a;if(!b)return;if(CM){if(a=='nx')cpStart(CM.c,CM.i+1);else if(a=='rt')cpStart(CM.c,CM.i);else if(a=='cm'){goMenu();cpMenu(CM.c);showScr('sCamp')}return}if(a=='re'){init();return}goMenu()};
+function goMenu(){if(NET)netEnd();$('sh2').style.display='none';$('msg').style.display='none';bgStart('menu');$('menu').style.display='flex';started=0;ldBusy=0;showScr('sMain')}
+$('msg').onclick=e=>{const b=e.target.closest&&e.target.closest('button'),a=b&&b.dataset.a;if(!b)return;if(CM){if(a=='nx')cpStart(CM.c,CM.i+1);else if(a=='rt')cpStart(CM.c,CM.i);else if(a=='cm'){goMenu();cpMenu(CM.c);showScr('sCamp')}return}if(a=='re'){if(!NET)init();return}goMenu()};
 let rsT=0;$('bRestart').onpointerdown=e=>{e.preventDefault();if(Date.now()-rsT<2500){rsT=0;$('bRestart').textContent='↻ 재시작';restartGame()}else{rsT=Date.now();$('bRestart').textContent='한 번 더 누르면 재시작';setTimeout(()=>{if(Date.now()-rsT>=2400)$('bRestart').textContent='↻ 재시작'},2600)}};
 $('bMenu').onpointerdown=e=>{e.preventDefault();goMenu()};
