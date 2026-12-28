@@ -1,4 +1,4 @@
-const NSTEP=.05,NDLY=4,NVER=1,NABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NMATH={sin:Math.sin,cos:Math.cos,atan2:Math.atan2,hypot:Math.hypot,pow:Math.pow},NTAU=Math.PI*2;
+const NSTEP=.05,NTURN=2,NDLY=2,NVER=2,NABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NMATH={sin:Math.sin,cos:Math.cos,atan2:Math.atan2,hypot:Math.hypot,pow:Math.pow},NTAU=Math.PI*2;
 const dSin=x=>{x-=Math.round(x/NTAU)*NTAU;const x2=x*x;let t=x,s=x;for(let i=2;i<=20;i+=2){t*=-x2/(i*(i+1));s+=t}return s};
 const dAtan=z=>{let b=0;if(z>.41421356237309503){z=(z-1)/(z+1);b=Math.PI/4}const z2=z*z;let t=z,s=z;for(let i=3;i<=31;i+=2){t*=-z2;s+=t/i}return b+s};
 const DMATH={sin:dSin,cos:x=>dSin(x+Math.PI/2),atan2:(y,x)=>{const a=Math.abs(x),b=Math.abs(y);if(!a&&!b)return 0;let r=b>a?Math.PI/2-dAtan(a/b):dAtan(b/a);if(x<0)r=Math.PI-r;return y<0?-r:r},hypot:(x,y)=>Math.sqrt(x*x+y*y),pow:(x,y)=>{if(y!==(y|0)||y<0)return NMATH.pow(x,y);let r=1;for(let i=0;i<y;i++)r*=x;return r}};
@@ -30,22 +30,22 @@ function netRun(c,p){const mine=p==NET.me,keep=[sel,mode,pk,bm,lmSig,TCH,fs,ft,t
 function netHash(){let h=0;for(const e of E)h=(Math.imul(h,31)+e.id+(e.x*16|0)*7+(e.y*16|0)*11+(e.hp*4|0)*13)|0;for(const r of R)h=(Math.imul(h,31)+(r.m*4|0)+(r.g*4|0)*3)|0;return h}
 function netCheck(n){const a=NET.hs[0].get(n),b=NET.hs[1].get(n);if(a===undefined||b===undefined)return;NET.hs[0].delete(n);NET.hs[1].delete(n);if(a!==b)netFail('두 기기의 게임 상태가 어긋났습니다')}
 function netStep(dt){const N=NET;paused=0;if(over||N.dead)return;N.acc=Math.min(.4,N.acc+dt);
- let k=0;while(N.acc>=NSTEP&&k++<8){const a=N.buf[0].get(N.n),b=N.buf[1].get(N.n);if(!a||!b)break;
-  detMath(1);for(const c of a)netRun(c,0);for(const c of b)netRun(c,1);tick(NSTEP);detMath(0);
-  N.buf[0].delete(N.n);N.buf[1].delete(N.n);
-  const m={t:'f',n:N.n+NDLY,c:N.out};N.out=[];N.buf[N.me].set(m.n,m.c);
-  if(N.n%40==0){const h=netHash();m.h=[N.n,h];N.hs[N.me].set(N.n,h)}
-  N.conn.send(m);if(m.h)netCheck(m.h[0]);
+ let k=0;while(N.acc>=NSTEP&&k++<8){const head=N.n%NTURN==0,tn=N.n/NTURN|0,a=head&&N.buf[0].get(tn),b=head&&N.buf[1].get(tn);if(head&&(!a||!b))break;
+  detMath(1);if(head){for(const c of a)netRun(c,0);for(const c of b)netRun(c,1)}tick(NSTEP);detMath(0);
+  if(head){N.buf[0].delete(tn);N.buf[1].delete(tn);
+   const c=N.out,m=[tn+NDLY];N.out=[];N.buf[N.me].set(m[0],c);
+   const hs=N.n%40==0;if(c.length||hs)m.push(c);if(hs){const h=netHash();m.push([N.n,h]);N.hs[N.me].set(N.n,h)}
+   N.conn.send(m);if(hs)netCheck(N.n)}
   if(!NET||N.dead)return;N.n++;N.acc-=NSTEP;N.last=performance.now()}
  if(performance.now()-N.last>1500){fs='상대를 기다리는 중…';ft=.5}}
-function netData(d){if(!NET||!d)return;const o=1-NET.me;if(d.t=='f'){NET.buf[o].set(d.n,d.c);if(d.h){NET.hs[o].set(d.h[0],d.h[1]);netCheck(d.h[0])}}else if(d.t=='bye')netFail('상대가 게임에서 나갔습니다')}
+function netData(d){if(!NET||!d)return;const o=1-NET.me;if(Array.isArray(d)){NET.buf[o].set(d[0],d[1]||[]);const h=d[2];if(h){NET.hs[o].set(h[0],h[1]);netCheck(h[0])}}else if(d.t=='bye')netFail('상대가 게임에서 나갔습니다')}
 function netFail(t){if(!NET||NET.dead||over)return;NET.dead=1;over=1;const m=$('msg');m.innerHTML='<div style="font-size:22px;margin-bottom:12px">'+t+'</div><button class="op" data-a="mn">☰ 메뉴로</button>';m.style.display='flex';m.style.flexDirection='column';m.style.alignItems='center';m.style.justifyContent='center';m.style.background='rgba(0,0,0,.8)'}
 function netEnd(){const n=NET;NET=null;ME=0;QUIET=0;detMath(0);document.body.classList.remove('net');for(const k in PC)delete PC[k];if(n){try{n.conn.send({t:'bye'})}catch(_){}setTimeout(()=>{try{n.conn.close()}catch(_){}netDrop()},150)}}
 function netDrop(){const l=LOBBY;LOBBY=null;if(l&&l.peer)try{l.peer.destroy()}catch(_){}}
 function netStart(me,seed,map,races){const conn=LOBBY.conn;NET={me,conn,n:0,acc:0,out:[],buf:[new Map,new Map],hs:[new Map,new Map],last:performance.now(),rp:0,tg:null,dead:0};
  for(let i=0;i<NDLY;i++){NET.buf[0].set(i,[]);NET.buf[1].set(i,[])}
  ME=me;rs=seed;for(const k in PC)delete PC[k];document.body.classList.add('net');
- const m0=cfg.m;cfg.m=map;CM=null;ldBusy=0;launch(races.map((r,i)=>({r,d:2,tt:i,c:i})),[0,1],false);cfg.m=m0}
+ const m0=cfg.m;cfg.m=map;CM=null;ldBusy=0;launch(races.map((r,i)=>({r,d:2,tt:i,c:i})),[0,1],false);cfg.m=m0;try{LOBBY.peer.disconnect()}catch(_){}}
 const netMsg=t=>{$('nSt').textContent=t};
 const netPeer=id=>new Peer(id,window.PEER_OPT||{});
 function netWire(conn){LOBBY.conn=conn;conn.on('data',d=>{if(NET)return netData(d);if(!LOBBY||!d)return;
