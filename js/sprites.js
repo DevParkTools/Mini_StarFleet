@@ -1,9 +1,10 @@
 const GI={},GC=new Map();let gxLeft=0,gxOk=0,GPG=null,GPR=null;
 function gxLine(src){const w=src.width,h=src.height,m=document.createElement('canvas');m.width=w;m.height=h;const q=m.getContext('2d');q.drawImage(src,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#05070c';q.fillRect(0,0,w,h);const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d'),r=2.5;for(let i=0;i<8;i++)g.drawImage(m,Math.cos(i*Math.PI/4)*r,Math.sin(i*Math.PI/4)*r);g.drawImage(src,0,0);const l=document.createElement('canvas');l.width=w;l.height=h;const k=l.getContext('2d');k.drawImage(src,0,0);g.globalCompositeOperation='screen';g.globalAlpha=.28;g.drawImage(l,0,0);m.width=0;l.width=0;return o}
-function gx(n,tc){const a=GI[n];if(!gxOk||!a)return null;const key=a[1]?n+tc:n;let cv0=GC.get(key);if(cv0)return cv0;
+let gcB=0;const GCM=48e6;function gcTrim(keep){for(const[k,v]of GC){if(gcB<=GCM*.75)break;if(v===keep||cu-v.u<600)continue;gcB-=v.width*v.height*4;v.width=0;GC.delete(k)}}
+function gx(n,tc){const a=GI[n];if(!gxOk||!a)return null;const key=a[1]?n+tc:n;let cv0=GC.get(key);if(cv0){cv0.u=cu;return cv0}
  cv0=document.createElement('canvas');cv0.width=a[0].width;cv0.height=a[0].height;const g=cv0.getContext('2d');g.drawImage(a[0],0,0);
  if(a[1]){const t=document.createElement('canvas');t.width=cv0.width;t.height=cv0.height;const q=t.getContext('2d');q.drawImage(a[1],0,0);q.globalCompositeOperation='multiply';q.fillStyle=tc;q.fillRect(0,0,t.width,t.height);q.globalCompositeOperation='destination-in';q.drawImage(a[1],0,0);g.drawImage(t,0,0)}
- if(n.startsWith('u_')||n.startsWith('a_')){const o=gxLine(cv0);cv0.width=0;cv0=o}GC.set(key,cv0);return cv0}
+ if(n.startsWith('u_')||n.startsWith('a_')){const o=gxLine(cv0);cv0.width=0;cv0=o}cv0.u=cu;gcB+=cv0.width*cv0.height*4;GC.set(key,cv0);if(gcB>GCM)gcTrim(cv0);return cv0}
 function gsp(n,w,h,tc){const s=gx(n,tc);if(s){s.lw=w+24;s.lh=h+48;s.oy=24}return s}
 function drawG(e,px,py,tc,mov){if(e.morph)return false;const k=e.k,n=k=='tank'&&e.sg==1?'tanks':k,s=gx('u_'+n,tc);if(!s)return false;
  const o=e.o,wk=WK[k]&&(o.ph=='mine'||!mov&&(o.t=='build'&&o.ph=='con'||o.t=='repair')),wt=wk&&(o.bld||o.tgt),q=(gt*2+e.id*.37)%1,at=!wk&&e.rc&&gt-e.rc<.28,A=wk&&o.ph!='mine'||at?gx('a_'+n,tc):null,af=wk?q<.55?0:1:gt-e.rc<.11?0:1;

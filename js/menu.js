@@ -81,8 +81,7 @@ try{mute=+localStorage.getItem('mscm')||0;mus=localStorage.getItem('mscb')=='0'?
 document.querySelectorAll('.rotb').forEach(b=>{rotBs.push(b);b.onpointerdown=e=>{e.preventDefault();toggleRot()}});
 $('tp').onpointerdown=e=>{e.preventDefault();idleW()};
 function dockTools(){if(docked)return;docked=1;const sp=$('shp'),add=n=>sp.appendChild(n);add($('bPause'));
-const r=el0('button','tb2','🔄 화면 회전');r.onpointerdown=e=>{e.preventDefault();toggleRot()};rotBs.push(r);add(r);add($('bFs2'));
-const m=el0('button','tb2',mute?'🔇 효과음 꺼짐':'🔊 효과음');m.onpointerdown=e=>{e.preventDefault();mute=mute?0:1;m.textContent=mute?'🔇 효과음 꺼짐':'🔊 효과음';bgVol();try{localStorage.setItem('mscm',mute)}catch(_){}};add(m);const mb=el0('button','tb2',mus?'🎵 배경음악':'🎵 배경음악 꺼짐');mb.onpointerdown=e=>{e.preventDefault();mus=mus?0:1;mb.textContent=mus?'🎵 배경음악':'🎵 배경음악 꺼짐';bgVol();try{localStorage.setItem('mscb',mus)}catch(_){}};add(mb);
+$('bFs2').remove();const r=el0('button','tb2','⚙ 설정');r.onclick=()=>DPSettings.open();add(r);
 add($('bRestart'));add($('bMenu'));const x=el0('button','tb2 shx','닫기');x.onpointerdown=e=>e.preventDefault();add(x);onRes()}
 function el0(t,c,x){const n=document.createElement(t);n.className=c;n.textContent=x;return n}
 $('mn').onclick=e=>{e.preventDefault();$('sh2').style.display='flex'};$('mn').onpointerdown=e=>e.preventDefault();
