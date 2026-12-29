@@ -21,16 +21,16 @@ function ok(k,tx,ty,geo,pad=0,t=0){const s=S[k];if(GAS[k])return geo&&!geo.ref&&
 function spot(k,cx,cy,pad,t){for(let r=0;r<16;r++)for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){if(Math.max(Math.abs(i),Math.abs(j))!=r)continue;if(ok(k,cx+i,cy+j,0,pad,t))return{tx:cx+i,ty:cy+j}}}
 const su=s=>s.su===undefined?1:s.su;
 const supply=t=>{let u=0,cp=0;for(const e of E){if(e.t!=t||e.hp<=0)continue;const s=S[e.k];if(s.cap&&e.done)cp+=s.cap;if(s.sp)u+=su(s)+(e.morph&&!e.morph.to?1:0);if(e.q)u+=e.q.filter(x=>S[x.k].sp).reduce((a,x)=>a+su(S[x.k])*(S[x.k].n||1),0)}return[u,Math.min(cp,200)]};
-const SUPN={terran:'보급고를 더 지어야 합니다',zerg:'군주가 더 필요합니다',protoss:'동력탑을 더 지어야 합니다'};
+const SUPN={terran:'곳간을 더 지어야 합니다',zerg:'풍선 해파리가 더 필요합니다',protoss:'솟대를 더 지어야 합니다'};
 function train(b,k){const s=S[k],q=b.q,rz=race[b.t]=='zerg'&&HALL[b.k];if(!b.done||b.lift)return 0;
- if(S[b.k].pw&&!powered(b.t,b.x,b.y)){why='동력탑 전력이 필요합니다';return 0}
- if(q.length>=(rz?3:QMAX)){why='대기열이 가득 찼습니다';return 0}if(rz&&b.lv<1){why='애벌레가 없습니다';return 0}
- if(R[b.t].m<s.cost){why='미네랄이 부족합니다';return 0}
- if(s.req&&!hasT(b.t,s.req)){why=NM[s.req]+'이(가) 필요합니다';return 0}if(R[b.t].g<(s.gas||0)){why='가스가 부족합니다';return 0}
+ if(S[b.k].pw&&!powered(b.t,b.x,b.y)){why='솟대 신통력이 필요합니다';return 0}
+ if(q.length>=(rz?3:QMAX)){why='대기열이 가득 찼습니다';return 0}if(rz&&b.lv<1){why='알이 없습니다';return 0}
+ if(R[b.t].m<s.cost){why='놋쇠가 부족합니다';return 0}
+ if(s.req&&!hasT(b.t,s.req)){why=jga(NM[s.req])+' 필요합니다';return 0}if(R[b.t].g<(s.gas||0)){why='도깨비불이 부족합니다';return 0}
  const[u,cp]=supply(b.t);if(u+su(s)*(s.n||1)>cp){why=SUPN[race[b.t]];return 0}R[b.t].m-=s.cost;R[b.t].g-=s.gas||0;if(rz)b.lv--;q.push({k,tm:s.time,t0:s.time});return 1}
 function research(b,key){const u=UP[key],st=up[b.t];
- if(u.lv){const l=st[key]||0;if(l>=3){why='이미 최대 단계입니다';return 0}if(st[key+'p']){why='연구가 진행 중입니다';return 0}const c=UC[race[b.t]]?.[key]?.[l]??u.c[l];if(race[b.t]=='zerg'&&l>=1&&!hasT(b.t,'lair')){why='심화소가 필요합니다';return 0}if(!b.done||R[b.t].m<c||R[b.t].g<c){why='미네랄/가스가 부족합니다';return 0}R[b.t].m-=c;R[b.t].g-=c;st[key+'p']=1;b.q.push({k:'up',key,tm:u.t[l],t0:u.t[l],lv:l});return 1}if(st[key]==1){why='이미 연구했습니다';return 0}if(st[key]){why='연구가 진행 중입니다';return 0}
- if(u.req&&!hasT(b.t,u.req)){why=NM[u.req]+'이(가) 필요합니다';return 0}if(!b.done||R[b.t].m<u.m||R[b.t].g<u.g){why='미네랄/가스가 부족합니다';return 0}R[b.t].m-=u.m;R[b.t].g-=u.g;st[key]=-1;b.q.push({k:'up',key,tm:u.t,t0:u.t});return 1}
+ if(u.lv){const l=st[key]||0;if(l>=3){why='이미 최대 단계입니다';return 0}if(st[key+'p']){why='연구가 진행 중입니다';return 0}const c=UC[race[b.t]]?.[key]?.[l]??u.c[l];if(race[b.t]=='zerg'&&l>=1&&!hasT(b.t,'lair')){why='큰 문어 단지가 필요합니다';return 0}if(!b.done||R[b.t].m<c||R[b.t].g<c){why='놋쇠나 도깨비불이 부족합니다';return 0}R[b.t].m-=c;R[b.t].g-=c;st[key+'p']=1;b.q.push({k:'up',key,tm:u.t[l],t0:u.t[l],lv:l});return 1}if(st[key]==1){why='이미 연구했습니다';return 0}if(st[key]){why='연구가 진행 중입니다';return 0}
+ if(u.req&&!hasT(b.t,u.req)){why=jga(NM[u.req])+' 필요합니다';return 0}if(!b.done||R[b.t].m<u.m||R[b.t].g<u.g){why='놋쇠나 도깨비불이 부족합니다';return 0}R[b.t].m-=u.m;R[b.t].g-=u.g;st[key]=-1;b.q.push({k:'up',key,tm:u.t,t0:u.t});return 1}
 function cmdBuild(u,k,tx,ty,geo,sh){const s=S[k];if(R[u.t].m<s.cost||R[u.t].g<(s.gas||0))return 0;R[u.t].m-=s.cost;R[u.t].g-=s.gas||0;order(u,{t:'build',b:k,tx,ty,geo},sh);return 1}
 function back(u){const m=(AIP[u.t]||(!u.oq.length&&E.some(h=>HALL[h.k]&&h.t==u.t&&h.done&&h.hp>0&&Math.hypot(h.x-u.x,h.y-u.y)<700)))&&nearest(E.filter(e=>e.k=='min'&&e.hp>0),u.x,u.y);if(m)gather(u,m);else u.o={t:'idle'}}
 const busy=(r,u)=>r.w&&r.w!=u.id&&E.some(e=>e.id==r.w&&e.hp>0&&e.o.res===r&&e.o.ph=='mine');
@@ -79,7 +79,7 @@ function upU(u,dt){
   if(tg)hit(tg);else if(u.k=='medic'&&healU());else if(o.t!='idle'&&!mv()){if(Math.hypot(o.gx-u.x,o.gy-u.y)<90){if(o.t=='patrol'){[o.ax,o.gx]=[o.gx,o.ax];[o.ay,o.gy]=[o.gy,o.ay];go(u,o.gx,o.gy)}else o.t='idle'}else if(u.rp<=0){u.rp=.4;go(u,o.gx,o.gy)}}}
  else if(o.t=='enter'){const b=o.bk;if(!b||b.hp<=0||!b.done||!(b.cargo||(b.cargo=[]),S[b.k].tr?b.cargo.reduce((a,x)=>a+su(S[x.k]),0)+su(S[u.k])<=8:b.cargo.length<4)){u.o={t:'idle'};return}if(dst(u,b)<=24){b.cargo.push(u);u.inb=b;u.x=b.x;u.y=b.y;u.path=[];u.o={t:'idle'};sel=sel.filter(v=>v!==u)}else if(!mv()&&u.rp<=0){u.rp=.5;go(u,b.x,b.y,b)}}
   else if(o.t=='repair'){const b=o.tgt;if(!b||b.hp<=0||b.hp>=b.mhp||!b.done){o.t='idle';return}
-  if(dst(u,b)<=28){u.path=[];const k=S[b.k],cs=k.cost*.25/k.time*dt;if(R[u.t].m<cs){o.t='idle';if(u.t==ME)flash('미네랄이 부족합니다');return}R[u.t].m-=cs;b.hp=Math.min(b.mhp,b.hp+b.mhp/k.time*dt);u.fl=.1;u.ft=b;u.f=Math.atan2(b.y-u.y,b.x-u.x)}
+  if(dst(u,b)<=28){u.path=[];const k=S[b.k],cs=k.cost*.25/k.time*dt;if(R[u.t].m<cs){o.t='idle';if(u.t==ME)flash('놋쇠가 부족합니다');return}R[u.t].m-=cs;b.hp=Math.min(b.mhp,b.hp+b.mhp/k.time*dt);u.fl=.1;u.ft=b;u.f=Math.atan2(b.y-u.y,b.x-u.x)}
   else if(!mv()&&u.rp<=0){u.rp=.6;go(u,b.x,b.y,b)}}
  else if(o.t=='hold'){const tg=(ARM[u.k]||WK[u.k])&&RG>0?foe(u,RG):null;if(tg)hit(tg);else if(u.k=='medic')healU()}
  else if(o.t=='gather'){

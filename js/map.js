@@ -1,4 +1,4 @@
-const MPC={hunters:{ax:80,ay:20,nat:1,nt:[[30,81],[62,12]]},spirit:{ax:80,ay:84,nat:1,nt:[[12,29],[80,64]]},fast:{ax:80,ay:47,nat:0}},MAPN={hunters:'사냥터 계곡',spirit:'강철의 의지',fast:'속전속결'};
+const MPC={hunters:{ax:80,ay:20,nat:1,nt:[[30,81],[62,12]]},spirit:{ax:80,ay:84,nat:1,nt:[[12,29],[80,64]]},fast:{ax:80,ay:47,nat:0}},MAPN={hunters:'문어 계곡',spirit:'네 귀퉁이 섬',fast:'놋쇠가 넘치는 섬'};
 const plat=(x0,y0,x1,y1,sd)=>{const P=(x,y,f)=>{f(x,y);f(W-1-x,H-1-y)},cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2+.9,ry=(y1-y0)/2+.9,inP=(x,y)=>x>=x0&&x<=x1&&y>=y0&&y<=y1&&Math.pow(Math.abs(x-cx)/rx,3)+Math.pow(Math.abs(y-cy)/ry,3)+(hsh(x,y,300+x0)-.5)*.3<1;
  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(inP(x,y)){let ed=0;for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if(!inP(x+dx,y+dy))ed=1;P(x,y,(a,b)=>{hg[b*W+a]=1;terr[b*W+a]=ed?2:0})}
  for(let d=-1;d<=1;d++){const vx=sd>1,fx=vx?Math.round(cx)+d:sd==0?x0:x1,fy=vx?(sd==2?y0:y1):Math.round(cy)+d,dx=vx?0:sd==0?1:-1,dy=vx?(sd==2?1:-1):0;let x=fx,y=fy;for(let k=0;k<8&&!inP(x,y);k++){x+=dx;y+=dy}if(inP(x,y))P(x,y,(a,b)=>{terr[b*W+a]=0;hg[b*W+a]=2})}};
