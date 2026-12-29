@@ -45,7 +45,7 @@ function renderRoom(first){const sm=MAPS.find(m=>m.id==cfg.m)||MAPS[0],mx=MSTART
  $('gmS').onchange=e=>{cfg.gm=e.target.value;svCfg();renderRoom(0);rlog('<b>[시스템]</b> 게임 방식: <u>'+(cfg.gm=='team'?'팀전':'개인전')+'</u>')};
  R2.querySelectorAll('select[data-s]').forEach(el=>{el.onchange=()=>{const i=+el.dataset.s,k=el.dataset.k,sl=cfg.sl[i];sl[k=='o'?'on':k]=k=='r'?el.value:+el.value;svCfg();renderRoom(0);if(k=='o')rlog('<b>[시스템]</b> 플레이어 '+(i+2)+': <u>'+(sl.on?'컴퓨터가 입장했습니다 ('+DFN[sl.d]+')':'슬롯을 닫았습니다')+'</u>');else if(k=='d')rlog('<b>[시스템]</b> 플레이어 '+(i+2)+' 난이도: <u>'+DFN[sl.d]+'</u>');else if(k=='r')rlog('<b>[시스템]</b> 플레이어 '+(i+2)+'이 진영을 <u>'+RLN[sl.r]+'</u>(으)로 바꿨습니다.');else rlog('<b>[시스템]</b> 플레이어 '+(i+2)+'이 <u>팀 '+TNM[sl.t]+'</u>(으)로 이동했습니다.')}});
  $('bStart').onclick=startGame;R2.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showScr(b.dataset.back))}
-let ldBusy=0;
+let ldBusy=0,ldTok=0;
 function startGame(){if(ldBusy)return;
  const mx=MSTART[cfg.m].length,tmM=cfg.gm=='team',act=[{r:cfg.p,d:2,tt:cfg.mt,c:0}];
  cfg.sl.slice(0,mx-1).forEach((s,i)=>{if(s.on)act.push({r:s.r,d:s.d,tt:s.t,c:i+1})});
@@ -53,8 +53,8 @@ function startGame(){if(ldBusy)return;
  if(act.length<2){rlog('<b>[시스템]</b> <u>컴퓨터를 한 명 이상 열어 주세요.</u>');return}
  if(new Set(tms).size<2){rlog('<b>[시스템]</b> <u>적 팀이 없습니다. 팀을 나눠 주세요.</u>');return}
  CM=null;launch(act,tms,tmM)}
-function launch(act,tms,tmM){ldBusy=1;try{aud()}catch(e){}
- const pk2=v=>v=='random'?RACES[Math.random()*3|0]:v;NP=act.length;tm=tms;AIP=act.map((a,i)=>i&&!NET?1:0);race=act.map(a=>pk2(a.r));DT=act.map((a,i)=>i?DFS[a.d]:DFS[2]);DF=DT[1];TC.splice(0,TC.length,...act.map(a=>COL[a.c]));document.body.dataset.rc=race[ME];mapId=CM?CM.d.map:cfg.m;if(!CM&&!NET)svCfg();
+function launch(act,tms,tmM){const lt=++ldTok;ldBusy=1;try{aud()}catch(e){}
+ const pk2=v=>v=='random'?RACES[Math.random()*3|0]:v;NP=act.length;tm=tms;AIP=act.map((a,i)=>i&&!NET?1:0);race=act.map(a=>pk2(a.r));DT=act.map((a,i)=>i?DFS[a.d]:DFS[2]);DF=DT[1];TC.splice(0,TC.length,...act.map(a=>COL[a.c]));document.body.dataset.rc=race[ME];mapId=CM?CM.d.map:cfg.m;if(!CM&&!Duel.on)svCfg();
  started=0;const sm=MAPS.find(m=>m.id==mapId)||{nm:MAPN[mapId],gn:'캠페인',pl:'1인',sz:'96×96'},L=$('load');L.style.display='flex';$('ldMap').style.display=CM?'none':'';if(!CM)mapPrev(mapId,$('ldMap'),3,1);
  $('ldN').textContent=CM?CM.d.n:sm.nm;$('ldS').textContent=sm.gn+' · '+(NP>2?NP+'인 '+(tmM?'팀전':'개인전'):sm.pl)+' · '+sm.sz;
  const card=t=>`<div class="lpc" style="border-color:${TC[t]}"><img src="${portrait(RWK[race[t]])}"><div><b>${NET?(t==ME?'나':'상대'):t?'컴퓨터'+(NP>2?' '+t:''):'플레이어'}</b><small>${RLN[race[t]]}${t&&!NET?' · '+DFN[act[t].d]:''}${tmM?' · 팀 '+TNM[tms[t]]:''}</small></div></div>`;
@@ -66,10 +66,10 @@ function launch(act,tms,tmM){ldBusy=1;try{aud()}catch(e){}
   for(let t=0;t<NP;t++){const r=race[t],K=RC[r],ks=new Set([K.w]);Object.values({...K.bld,...K.adv}).forEach(bk=>{ks.add(bk);(TR[bk]||[]).forEach(([,u])=>ks.add(u))});if(r=='zerg')ks.add('lurker');
    ks.forEach(k=>q.push([S[k].w?'건물 그래픽을 준비하는 중…':'유닛 그래픽을 준비하는 중…',()=>{const sk=S[k];if(gxOk&&GI[(sk.w?'b_':'u_')+k])gx((sk.w?'b_':'u_')+k,TC[t]);else if(sk.w)(r=='zerg'?ZBS:r=='protoss'?PBS:TBS)(k,sk.w*T,sk.h*T,TC[t]);else if(k=='tank'){tus('tankH',TC[t]);tus('tankT',TC[t])}else if(TUS[k])tus(k,TC[t]);if(t<2)portrait(k)}]))}
   q.push(['사운드를 준비하는 중…',()=>{try{aud()}catch(e){}}])}]);
- const frame=()=>{if(ended)return;if(!gxOk){requestAnimationFrame(frame);return}const t=performance.now();while(q.length&&performance.now()-t<12){const [l,fn]=q.shift();lb=l;fn();done++}
+ const frame=()=>{if(ended||lt!==ldTok)return;if(!gxOk){requestAnimationFrame(frame);return}const t=performance.now();while(q.length&&performance.now()-t<12){const [l,fn]=q.shift();lb=l;fn();done++}
   tgt=100*done/(done+q.length);disp=Math.min(tgt,disp+Math.max(.4,(tgt-disp)*.12));const el=performance.now()-t0,cap=Math.min(100,el/2400*100);if(disp>cap)disp=cap;
   $('ldBar').style.width=disp+'%';$('ldP').textContent=(disp|0)+'%';$('ldL').textContent=disp>=99.9?'준비 완료!':lb;
-  if(!q.length&&disp>=99.9){ended=1;setTimeout(()=>{L.style.display='none';$('menu').style.display='none';started=1;ldBusy=0;note('게임 시작! 행운을 빕니다')},450);return}requestAnimationFrame(frame)};
+  if(!q.length&&disp>=99.9){ended=1;setTimeout(()=>{if(lt!==ldTok)return;L.style.display='none';$('menu').style.display='none';started=1;ldBusy=0;note('게임 시작! 행운을 빕니다')},450);return}requestAnimationFrame(frame)};
  requestAnimationFrame(frame)}
 function menuInit(){
  try{Object.assign(cfg,JSON.parse(localStorage.getItem('msc')||'{}'))}catch(_){}
