@@ -28,7 +28,7 @@ const tEnd=e=>{if(e.pointerType!='touch'||!tps.has(e.pointerId))return;if(e.prev
  if(tps.size==0){const g=tG;tG=null;if(g.pinch&&!g.zm&&Date.now()-g.t2<350){sel=[];mode=0;bm=0;ghost=null;tbox=null;note('선택 해제');return}const b=tbox;tbox=null;if(b){selRect(b.x0+cam.x,b.y0+cam.y,b.x1+cam.x,b.y1+cam.y,false);return}
   if(!g.moved&&e.type=='pointerup')tapAt(p.x,p.y)}};
 cv.onpointerup=tEnd;cv.onpointercancel=tEnd;
-let mmDrag=0,mmLP=0,mmT=null;const mmPos=e=>{const r=M.getBoundingClientRect(),l=ROT?innerHeight-r.bottom:r.left,t=ROT?r.left:r.top,rw=ROT?r.height:r.width,rh=ROT?r.width:r.height;return[(PX(e)-l)/rw*W*T,(PY(e)-t)/rh*H*T]};
+let mmDrag=0,mmLP=0,mmT=null;const mmPos=e=>{const r=M.getBoundingClientRect(),l=r.left,t=r.top,rw=r.width,rh=r.height;return[(PX(e)-l)/rw*W*T,(PY(e)-t)/rh*H*T]};
 const mmGo=(x,y)=>{cam.x=x-CW/2;cam.y=y-(CH-HHc)/2;clamp()};
 function mmCmd(x,y,sh){let en=null,bd=32;for(const e of E){if(!isE(e)||e.hp<=0)continue;const v=vis[(e.y/T|0)*W+(e.x/T|0)];if(S[e.k].sp?v<2:v<1)continue;const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;en=e}}
  const us=sel.filter(u=>u.t==ME&&S[u.k].sp);

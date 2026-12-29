@@ -77,7 +77,7 @@ function menuInit(){
  $('bSingle').onclick=()=>showScr('sMap');$('bHelp').onclick=()=>showScr('sHelp');document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showScr(b.dataset.back));cpInit()}
 let docked=0;
 document.addEventListener('pointerdown',()=>{if(!started&&!bgR)bgStart('menu')},{capture:true,once:false});document.addEventListener('keydown',()=>{if(!started&&!bgR)bgStart('menu')},true);
-try{rotWant=+localStorage.getItem('mscr')||0;mute=+localStorage.getItem('mscm')||0;mus=localStorage.getItem('mscb')=='0'?0:1}catch(_){}
+try{mute=+localStorage.getItem('mscm')||0;mus=localStorage.getItem('mscb')=='0'?0:1}catch(_){}
 document.querySelectorAll('.rotb').forEach(b=>{rotBs.push(b);b.onpointerdown=e=>{e.preventDefault();toggleRot()}});
 $('tp').onpointerdown=e=>{e.preventDefault();idleW()};
 function dockTools(){if(docked)return;docked=1;const sp=$('shp'),add=n=>sp.appendChild(n);add($('bPause'));
