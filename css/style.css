@@ -61,7 +61,7 @@ body.short #mi{grid-template-columns:1fr 1.5fr;grid-template-areas:'t o' 'a o';a
 body.short #menu{padding:8px}body.short #menu h1{font-size:22px;margin:0}body.short .grp{gap:6px;justify-content:flex-start}body.short .grp b{width:auto;flex-basis:100%;text-align:left;font-size:12px}body.short .op{padding:6px 10px;font-size:13px}body.short #mopts{gap:6px;justify-items:start}body.short #go{padding:8px 20px;font-size:17px}body.short .hint{display:none}
 #stage{position:fixed;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden}
 #vg{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 110px 6px #0009;transition:box-shadow .4s}
-#vg.al{box-shadow:inset 0 0 90px 14px #f228}
+#vg.al{box-shadow:inset 0 0 60px 4px #f226}
 #tp{cursor:pointer}
 #mn{display:none;position:absolute;left:8px;top:8px;width:42px;height:42px;z-index:3;background:#3f2b1dcc;color:#f7f2e5;border:1px solid #b59a6c;border-radius:8px;font-size:20px;padding:0;touch-action:manipulation}
 body.touch #mn{display:block}

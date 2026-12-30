@@ -73,7 +73,7 @@ function drawFX(){const vv=(x,y)=>vis[(y/T|0)*W+(x/T|0)]==2,X=x=>x-cam.x,Y=y=>y-
    if(f.k=='muz'){const z=f.sg?70:f.u=='tank'?56:f.u=='bc'?44:28;gxC('h_muz',x+Math.cos(f.a)*z*.2,y+Math.sin(f.a)*z*.2,z,f.a,Math.max(0,1-ag/.22));continue}
    if(f.k=='spine'){for(let i=1;i*14<=f.len;i++){const t0=i*.02;if(ag<t0)continue;const q=Math.min(1,(ag-t0)/.12),z=34*(.4+.6*q);c.globalAlpha=Math.max(0,1-(ag-t0-.18)/.3);const th=gx('h_thorn');c.drawImage(th,x+Math.cos(f.a)*i*14-z/2,y+Math.sin(f.a)*i*14-z*.64,z,z)}c.globalAlpha=1;continue}
    if(f.k=='claw'||f.k=='blade'){gxFx('h_'+f.k,x-Math.cos(f.a)*4,y-Math.sin(f.a)*4,46,ag/.22,f.a);continue}
-   if(f.k=='dust'){c.globalAlpha=.55;gxFx('h_dust',x,y,30,ag/.4);c.globalAlpha=1;continue}
+   if(f.k=='dust'){c.globalAlpha=.55;gxFx('h_dust',x,y,18,ag/.4);c.globalAlpha=1;continue}
    if(f.k=='spark'){gxFx('h_spark',x,y,30,ag/.22);continue}
    if(f.k=='heal'){gxFx('h_heal',x,y-4,46,ag/.7);continue}
    if(f.k=='spawn'){if(f.r=='protoss')gxFx('x_en',x,y-6,80,ag/.6);else if(f.r=='zerg')gxFx('x_goo',x,y,70,ag/.6);else gxFx('h_dust',x,y,70,ag/.6);continue}
@@ -135,7 +135,7 @@ function drawE0(e){const mov0=gt-(e.mvt||-9)<.12,bob=mov0&&S[e.k].sp&&!S[e.k].fl
   if(HALL[e.k]&&e.done&&race[e.t]=='zerg')for(let i=0;i<e.lv;i++){if(!gxC('s_egg',x+w/2+(i-1)*14,y+h+8,18)){c.fillStyle='#d8f0c0';c.beginPath();c.ellipse(x+w/2+(i-1)*14,y+h+9,5,3,0,0,7);c.fill()}}
   if(e.done&&race[e.t]=='terran'&&e.hp<e.mhp*.33){const n=2+((1-e.hp/(e.mhp*.33))>.5?2:0);for(let k=0;k<n;k++){const ax=x+w*(.18+.64*k/(n-1))+Math.sin(gt*9+k*2)*3,ay=y+h*(k%2?.55:.3);c.fillStyle='#f62';c.beginPath();c.ellipse(ax,ay,7,13+Math.sin(gt*13+k)*4,0,0,7);c.fill();c.fillStyle='#fd4';c.beginPath();c.ellipse(ax,ay+3,3.5,7,0,0,7);c.fill()}}
   if(!e.done){c.fillStyle='#000';c.fillRect(x,y+h+3,w,5);c.fillStyle='#fd4';c.fillRect(x,y+h+3,w*e.prog,5)}else if(e.mt>0){c.fillStyle='#000';c.fillRect(x,y+h+3,w,5);c.fillStyle='#c8f';c.fillRect(x,y+h+3,w*(1-e.mt/(e.mto=='hive'?75:e.mto=='lair'?63:12.5)),5)}else if(e.t==ME&&e.q&&e.q[0]){const q=e.q[0];c.fillStyle='#000';c.fillRect(x,y+h+3,w,5);c.fillStyle='#4f8';c.fillRect(x,y+h+3,w*(1-q.tm/q.t0),5)}}
- else{c.fillStyle='#0006';c.beginPath();c.ellipse(px,py+5,s.r,s.r*.5,0,0,7);c.fill();if(!TL[e.k]&&!(gxOk&&GI['u_'+e.k]))drawLegs(e,px,py,mov0);
+ else{if(!gxOk||s.fly){c.fillStyle='#0004';c.beginPath();c.ellipse(px,py+(s.fly?16:5),s.r,s.r*.5,0,0,7);c.fill()}if(!TL[e.k]&&!(gxOk&&GI['u_'+e.k]))drawLegs(e,px,py,mov0);
   if(e.fl>0&&e.ft){if(e.k=='medic'){c.strokeStyle='#6f6';c.lineWidth=2;c.setLineDash([3,3]);c.beginPath();c.moveTo(px,py);c.lineTo(e.ft.x-cam.x,e.ft.y-cam.y);c.stroke();c.setLineDash([])}else if(e.k=='scv'&&e.ft.t==e.t){const w0=S[e.ft.k].w||2,h0=S[e.ft.k].h||2,fx0=e.ft.x-cam.x+(Math.random()-.5)*w0*8,fy0=e.ft.y-cam.y+(Math.random()-.5)*h0*8;c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.moveTo(px,py);c.lineTo(fx0,fy0);c.stroke();c.fillStyle='#ffb040';for(let i=0;i<4;i++)c.fillRect(fx0+(Math.random()-.5)*14,fy0+(Math.random()-.5)*14,2,2)}}
   if(drawG(e,px,py,tc,mov0)||drawTU(e,px,py,tc,mov0)||drawU2(e,px,py,tc)){}
   else if(e.k=='tank'){c.fillStyle='#2e3a46';c.fillRect(px-13,py-8,26,16);c.fillStyle=tc;c.fillRect(px-13,py-8,26,3);c.fillStyle='#6f8aa4';c.beginPath();c.arc(px,py,8,0,7);c.fill();c.strokeStyle='#cfd6dd';c.lineWidth=e.sg==1?5:3;const Ln=e.sg==1?26:17;c.beginPath();c.moveTo(px,py);c.lineTo(px+Math.cos(e.f)*Ln,py+Math.sin(e.f)*Ln);c.stroke();if(e.tr>0){c.strokeStyle='#fd4';c.lineWidth=2;c.beginPath();c.arc(px,py,15,0,7);c.stroke()}if(e.sg==1){c.fillStyle='#000a';c.fillRect(px-15,py+8,30,3)}}
@@ -193,7 +193,7 @@ function getChunk(cx,cy){const k=cy*CN+cx;let cc=chunks[k];if(cc){cc.u=cu;return
 const CRA=[87,99,112,125];let crC=null,crX=null,crD=null;
 function draw(){const cw=CW,ch=CH,x0=Math.max(0,cam.x/T|0),y0=Math.max(0,cam.y/T|0),x1=Math.min(W,(cam.x+cw)/T+1|0),y1=Math.min(H,(cam.y+ch)/T+1|0);
  c.fillStyle='#000';c.fillRect(0,0,cw,ch);
- cu++;c.setTransform(BS,0,0,BS,0,0);if(chunkT!==terr){chunks.length=0;chunkT=terr;MK=null;chunkN=0}
+ cu++;if(GWQ.length&&cu%12==0){const q=GWQ.shift();gx(q[0],q[1])}c.setTransform(BS,0,0,BS,0,0);if(chunkT!==terr){chunks.length=0;chunkT=terr;MK=null;chunkN=0}
  {const ox=Math.round(cam.x),oy=Math.round(cam.y),a0=Math.max(0,cam.x/CS|0),b0=Math.max(0,cam.y/CS|0),a1=Math.min(CN-1,(cam.x+cw)/CS|0),b1=Math.min(CN-1,(cam.y+ch)/CS|0);for(let cy=b0;cy<=b1;cy++)for(let cx=a0;cx<=a1;cx++)c.drawImage(getChunk(cx,cy),cx*CS-ox,cy*CS-oy,CS+1,CS+1)}
  if(x1>x0&&y1>y0)drawWater(x0,y0,x1,y1);
 
@@ -217,7 +217,7 @@ function draw(){const cw=CW,ch=CH,x0=Math.max(0,cam.x/T|0),y0=Math.max(0,cam.y/T
  if(ft>0){c.fillStyle='#fff';c.font='bold 18px sans-serif';c.textAlign='center';c.fillText(fs,cw/2,70);c.textAlign='left'}
  if(alertT>0){c.fillStyle='#f55';c.font='bold 18px sans-serif';c.textAlign='center';c.fillText('⚠ 아군이 공격받고 있습니다!  (Space: 이동)',cw/2,44);c.textAlign='left'}
  if(mode){const mh=(TCH?MODEHT:MODEH)[mode]||(TCH?MODEHT:MODEH).a,my=ch-HHc-14;c.font='14px sans-serif';c.textAlign='center';const mw=c.measureText(mh).width+24;c.fillStyle='#000a';c.fillRect(cw/2-mw/2,my-18,mw,26);c.fillStyle='#fff';c.fillText(mh,cw/2,my);c.textAlign='left'}
- {let cu='default';if(mode)cu='crosshair';else if(mX>=0){const hv=pick(mX+cam.x,mY+cam.y);if(hv&&isE(hv)&&sel.some(e=>e.t==ME&&S[e.k].dmg))cu='crosshair';else if(hv&&hv.t==ME)cu='pointer'}cv.style.cursor=cu}
+ if(!TCH){let cu='default';if(mode)cu='crosshair';else if(mX>=0){const hv=pick(mX+cam.x,mY+cam.y);if(hv&&isE(hv)&&sel.some(e=>e.t==ME&&S[e.k].dmg))cu='crosshair';else if(hv&&hv.t==ME)cu='pointer'}cv.style.cursor=cu}
  {const nw=Date.now();
   if(tgtMark&&tgtMark.e.hp>0&&nw-tgtMark.b<1800){const e=tgtMark.e,a=.5+.5*Math.sin(nw/110),col=isE(e)?'#f44':e.t==ME?'#4f8':'#4af';ringE(e,col,a);c.fillStyle=col;c.font='bold 13px sans-serif';c.textAlign='center';c.fillText('▼ '+NM[e.k]+(isE(e)?' (적)':''),e.x-cam.x,e.y-cam.y-(S[e.k].w?S[e.k].h*16+14:S[e.k].r+20));c.textAlign='left'}
   sel.forEach(u=>{if(u.t==ME&&u.o.t=='atk'&&u.o.tgt&&u.o.tgt.hp>0){ringE(u.o.tgt,'#f44',.7);c.strokeStyle='#f447';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(u.x-cam.x,u.y-cam.y);c.lineTo(u.o.tgt.x-cam.x,u.o.tgt.y-cam.y);c.stroke();c.setLineDash([])}})}
