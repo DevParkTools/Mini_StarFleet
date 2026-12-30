@@ -7,8 +7,11 @@ function zoomBy(f,cx,cy){const wx=cx/ZM+cam.x,wy=cy/ZM+cam.y;zUser=1;ZM=Math.max
 cv.onwheel=e=>{e.preventDefault();zoomBy(e.deltaY<0?1.1:.9,PX(e),PY(e))};
 function tapAt(cx,cy){const rp=$('rp');rp.style.left=cx+'px';rp.style.top=cy+'px';rp.style.borderColor=sel.some(e=>e.t==ME&&S[e.k].sp)?'#4f8':'#fff';rp.classList.remove('go');void rp.offsetWidth;rp.classList.add('go');const x=cx/ZM+cam.x,y=cy/ZM+cam.y;
  if(mode=='place'||mode=='land'){ghost={x,y};return}
+ const own=sel.filter(e=>e.t==ME),wks=own.some(e=>WK[e.k]),gs=wks&&(!mode||mode=='gather')?gasAt(x,y):null;
+ if(gs){gasT=gs;if(!modeClick(gs.x,gs.y,tShift))rc(gs.x,gs.y,tShift);gasT=null;return}
  if(modeClick(x,y,tShift))return;
- const p=pick(x,y),own=sel.filter(e=>e.t==ME);
+ const p=pick(x,y);
+ if(wks&&p&&p.k=='geo'&&!p.ref){const k=RC[race[ME]].gas;if(R[ME].m<S[k].cost)return flash(NM[k]+' 건물을 지으려면 놋쇠 '+S[k].cost+'이 필요합니다');pk=k;bm=0;mode='place';ghost={x:p.x,y:p.y};note('✓를 누르면 '+NM[k]+' 건물을 짓고 도깨비불을 캡니다');return}
  if(p&&p.t==ME&&!(p.k=='bunk'&&p.done&&sel.some(e=>e.k=='marine'||e.k=='medic'||e.k=='scv')))selRect(x,y,x,y,false);else if(own.length)rc(x,y,tShift);else selRect(x,y,x,y,false)}
 const tps=new Map();let tG=null;
 cv.onpointerdown=e=>{if(e.pointerType!='touch')return;e.preventDefault();const was=TCH;TCH=1;lastTouchT=Date.now();mX=mY=-1;if(document.body){document.body.classList.add('touch');dockTools()}if(!was)onRes();

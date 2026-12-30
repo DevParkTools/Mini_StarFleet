@@ -121,7 +121,7 @@ function hud(){const own=sel.filter(e=>e.t==ME),[u,cp]=supply(ME),K=RC[race[ME]]
   if(own.some(e=>e.k=='bunk'&&e.done)){bt(i++,'u','모두 내리기','',own.some(e=>e.cargo.length>0),'unload');bt(8,'r','집결지 지정','',1,'rally')}
   {const lb=own.find(e=>LIFT[e.k]&&e.done&&race[ME]=='terran');if(lb){bt(i++,'l',lb.lift?'착륙':'이륙','',lb.lift||!own.some(e=>LIFT[e.k]&&e.q.length),lb.lift?'land':'lift');if(own.some(e=>e.lift))bt(i++,'m','이동','',1,'cm')}}
   if(own.some(e=>S[e.k].w&&!e.done&&e.k!='geo'))bt(8,'x','건설 취소','75% 환불',1,'cx')}
- const cmdH=sl.map(x=>x||'<div></div>').join('');if(cmdH!==lastCmdH){$('cmd').innerHTML=cmdH;lastCmdH=cmdH}let s='';
+ document.body.classList.toggle('nosel',!sel.length);const cmdH=sl.map(x=>x||'<div></div>').join('');if(cmdH!==lastCmdH){$('cmd').innerHTML=cmdH;lastCmdH=cmdH}let s='';
  if(sel.length==1){const e=sel[0],a=S[e.k],B=[],lab=q=>q.k=='up'?UP[q.key].n:NM[q.k],zh=race[e.t]=='zerg'&&HALL[e.k],f=v=>v==1?'완료':v?'연구 중':'-';
   B.push(`<div class="nm" style="color:${e.t==ME?'#6cf':isE(e)?'#f66':e.t>0?'#6d6':'#cc6'}">${NM[e.k]}${isE(e)?' (적)':e.t>0?' (아군)':''}</div>`);
   if(e.mhp>1)B.push(`<div class="hr"><div class="hp"><i style="width:${e.hp/e.mhp*100}%;background:${hc(e)}"></i></div><span class="sm">${e.hp|0} / ${e.mhp}</span></div>`);
